@@ -1,0 +1,58 @@
+# Node modules
+node_modules/
+
+# Build outputs
+dist/
+build/
+lib/
+out/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.*.local
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Jest cache
+coverage/
+jest-test-results.json
+
+# VSCode config
+.vscode/
+.history/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Misc
+*.local
+*.log
+*.tmp
+.cache/
+.idea/
+
+# Dependency directories
+jspm_packages/
+
+# Optional npm cache directory
+.npm/
+
+# Parcel cache
+.parcel-cache/
+
+# Ignoring GraphQL codegen output
+.generated/
+__generated__/
+
+# Ignore test outputs
+*.lcov
+
