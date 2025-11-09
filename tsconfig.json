@@ -1,12 +1,27 @@
 {
     "compilerOptions": {
-      "rootDirs": ["src"],
-      "outDir": "dist",
-      "lib": ["es2023"],
-      "target": "es2023",
-      "module": "esnext",
-      "moduleResolution": "node",
+      "module": "commonjs",
+      "target": "esnext",
+      "rootDir": "./src",
+      // "baseUrl": ".",
+      // "paths": {
+      //   "@/*": ["./src/*"]
+      // },
+      "outDir": "./dist",
+      "types": [],
+      "sourceMap": true,
+      "declaration": true,
+      "declarationMap": true,
+      "noUncheckedIndexedAccess": true,
+      // "exactOptionalPropertyTypes": true,
+      "strict": false,
+      // "verbatimModuleSyntax": true,
+      "isolatedModules": true,
+      "moduleDetection": "force",
+      "skipLibCheck": true,
       "esModuleInterop": true,
-      "types": ["node"]
-    }
+    },
+  
+    "include": ["src/**/*.ts", "src/**/*.d.ts"],
+    "exclude": ["node_modules", "dist"]
   }
