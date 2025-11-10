@@ -32,4 +32,8 @@ export const typesDefs = `#graphql
         authors: [Author]
         author(authorId: ID!): Author
     }
+
+    type Mutation {
+        deleteGame(id: ID!): [Game]
+    }
 `

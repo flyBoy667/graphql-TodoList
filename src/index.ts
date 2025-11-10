@@ -59,6 +59,13 @@ const resolvers = {
             return db.games.find(g => g.id === parent.game_id)
         },
 
+    },
+
+    
+    Mutation: {
+        deleteGame: (_, args) => {
+            return db.games.filter(g => g.id !== args.id)
+        }
     }
 
 }
