@@ -61,11 +61,22 @@ const resolvers = {
 
     },
 
-    
+
     Mutation: {
         deleteGame: (_, args) => {
             return db.games.filter(g => g.id !== args.id)
+        },
+
+        addGame: (_, args) => {
+            let game = {
+                ...args.game,
+                id: Math.floor(Math.random() * 10000).toString(),
+            }
+
+            db.games.push(game)
+            return game
         }
+
     }
 
 }
