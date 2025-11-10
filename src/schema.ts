@@ -36,11 +36,17 @@ export const typesDefs = `#graphql
     type Mutation {
         deleteGame(id: ID!): [Game]
         addGame(game: GameInput!): Game
+        editGame(id: ID!, edits: EditGameInput!): Game
     }
 
     input GameInput {
         title: String!
         platform: [String!]!
+    }
+
+    input EditGameInput {
+        title: String!
+        platform: [String]
     }
 
 `
