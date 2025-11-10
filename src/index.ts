@@ -46,12 +46,11 @@ const resolvers = {
 
     },
 
-    // Definis comment recuperer les objets interne de Game
-    // Todo: {
-    //     reviews(parent) {
-    //         return db.reviews.filter((r) => r.game_id === parent.id)
-    //     }
-    // },
+    Todo: {
+        user: async (parent) => {
+            return User.findById(parent.user)
+        }
+    },
 
     Mutation: {
         deleteTodo: async (_, args) => {
@@ -61,10 +60,11 @@ const resolvers = {
 
         addTodo: async (_, args) => {
             const newTodo = await Todo.create({
-                title: args.todo.title
+                title: args.todo.title,
+                user: args.todo.user,
             })
 
-            return newTodo
+            return newTodo.populate("user")
         },
 
         updateTodo: (_, args) => {

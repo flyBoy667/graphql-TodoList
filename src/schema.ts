@@ -36,7 +36,7 @@ export const typesDefs = `#graphql
 
     input TodoInput {
         title: String!
-        user: String!
+        user: ID!
     }
 
     input EditTodoInput {
