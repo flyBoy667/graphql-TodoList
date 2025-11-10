@@ -2,9 +2,9 @@ import mongoose from "mongoose";
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import { typesDefs } from "./schema";
-import db from "./_db";
 import dotenv from "dotenv";
 import Todo from "./models/Todo";
+import User from "./models/User";
 
 dotenv.config();
 
@@ -36,6 +36,14 @@ const resolvers = {
             return await Todo.findById(args.id)
         },
 
+        users: async () => {
+            return await User.find()
+        },
+
+        user: async (_, args) => {
+            return await User.findById(args.id)
+        }
+
     },
 
     // Definis comment recuperer les objets interne de Game
@@ -66,7 +74,32 @@ const resolvers = {
                 { new: true }
             )
             return updatedTodo
+        },
+
+
+        deleteUser: async (_, args) => {
+            const deletedUser = await User.findByIdAndDelete(args.id)
+            return deletedUser
+        },
+
+        addUser: async (_, args) => {
+            const newUser = await User.create({
+                ...args.user
+            })
+
+            return newUser
+        },
+
+        updateUser: (_, args) => {
+            const updatedUser = User.findByIdAndUpdate(args.id, {
+                ...args.user
+            },
+                { new: true }
+            )
+            return updatedUser
         }
+
+
     },
 }
 
