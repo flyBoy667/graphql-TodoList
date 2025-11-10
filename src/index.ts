@@ -1,95 +1,73 @@
+import mongoose from "mongoose";
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 import { typesDefs } from "./schema";
 import db from "./_db";
+import dotenv from "dotenv";
+import Todo from "./models/Todo";
+
+dotenv.config();
+
+// db set up
+
+const uri = process.env.MONGO_URI;
+const dbName = process.env.DB_NAME;
+main().catch(err => console.log(err));
+
+async function main() {
+    await mongoose.connect(uri, {
+        dbName: dbName,
+    });
+}
 
 
 // server set up
 
-const PORT = 4000
+const PORT = process.env.PORT;
 
 
 const resolvers = {
     Query: {
-        games: () => {
-            return db.games
+        todos: async () => {
+            return await Todo.find()
         },
 
-        game: (_, args) => {
-            return db.games.find((g) => g.id === args.gameId)
+        todo: async (_, args) => {
+            return await Todo.findById(args.id)
         },
 
-
-        reviews: () => {
-            return db.reviews
-        },
-
-        review: (_, args) => {
-            return db.reviews.find((r) => r.id === args.reviewId)
-        },
-
-        authors: () => {
-            return db.authors
-        },
-
-        author: (_, args) => {
-            return db.authors.find((author) => author.id === args.authorId)
-        },
     },
 
     // Definis comment recuperer les objets interne de Game
-    Game: {
-        reviews(parent) {
-            return db.reviews.filter((r) => r.game_id === parent.id)
-        }
-    },
-
-    Author: {
-        reviews: (parent) => {
-            return db.reviews.filter(r => r.author_id === parent.id)
-        }
-    },
-
-    Review: {
-        author: (parent) => {
-            return db.authors.find(a => a.id === parent.author_id)
-        },
-
-        game: (parent) => {
-            return db.games.find(g => g.id === parent.game_id)
-        },
-
-    },
-
+    // Todo: {
+    //     reviews(parent) {
+    //         return db.reviews.filter((r) => r.game_id === parent.id)
+    //     }
+    // },
 
     Mutation: {
-        deleteGame: (_, args) => {
-            return db.games.filter(g => g.id !== args.id)
+        deleteTodo: async (_, args) => {
+            const deletedTodo = await Todo.findByIdAndDelete(args.id)
+            return deletedTodo
         },
 
-        addGame: (_, args) => {
-            let game = {
-                ...args.game,
-                id: Math.floor(Math.random() * 10000).toString(),
-            }
-
-            db.games.push(game)
-            return game
-        },
-
-        editGame: (_, args) => {
-            db.games = db.games.map((g) => {
-                if (g.id === args.id) {
-                    return { ...g, ...args.edits }
-                }
-
-                return g
+        addTodo: async (_, args) => {
+            const newTodo = await Todo.create({
+                title: args.todo.title
             })
 
-            return db.games.find((g) => g.id === args.id)
+            return newTodo
+        },
 
+        updateTodo: (_, args) => {
+            const updatedTodo = Todo.findByIdAndUpdate(args.id, {
+                title: args.todo.title
+            },
+                { new: true }
+            )
+            return updatedTodo
         }
-    }
+    },
 }
 
 const server = new ApolloServer({
