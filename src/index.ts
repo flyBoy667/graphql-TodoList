@@ -15,13 +15,27 @@ const resolvers = {
             return db.games
         },
 
+        game: (_, args) => {
+            return db.games.find((g) => g.id === args.gameId)
+        },
+
+
         reviews: () => {
             return db.reviews
         },
 
+        review: (_, args) => {
+            return db.reviews.find((r) => r.id === args.reviewId)
+        },
+
         authors: () => {
             return db.authors
-        }
+        },
+
+        author: (_, args) => {
+            return db.authors.find((author) => author.id === args.authorId)
+        },
+
     }
 }
 

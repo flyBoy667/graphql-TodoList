@@ -19,7 +19,13 @@ export const typesDefs = `#graphql
 
     type Query {
         games: [Game]
+        game(gameId: ID!): Game
+
         reviews: [Review]
+        review(reviewId: ID!): Review
+
         authors: [Author]
+        author(authorId: ID!): Author
+
     }
 `
